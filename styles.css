@@ -655,24 +655,265 @@
   }
   .reveal.visible { opacity: 1; transform: none; }
 
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    nav { padding: 1.2rem 2rem; }
+
+  /* ══════════════════════════════════════════════════════
+       HAMBURGER MENU
+  ══════════════════════════════════════════════════════ */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 200;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: var(--char);
+    transition: transform 0.35s ease, opacity 0.25s ease, width 0.25s ease;
+    transform-origin: center;
+  }
+  /* Animated X state */
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Mobile nav drawer */
+  .nav-drawer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--warm-white);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .nav-drawer.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .nav-drawer a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+    letter-spacing: 0.1em;
+    color: var(--char);
+    text-decoration: none;
+    padding: 0.6rem 2rem;
+    border-bottom: 1px solid var(--light-stone);
+    width: 100%;
+    text-align: center;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-drawer a:first-child { border-top: 1px solid var(--light-stone); }
+  .nav-drawer a:hover { color: var(--ember); background: var(--cream); }
+  .nav-drawer .drawer-cta {
+    margin-top: 2rem;
+    background: var(--ember);
+    color: var(--warm-white) !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.2em;
+    padding: 1rem 3rem !important;
+    border: none;
+    border-bottom: none !important;
+    border-top: none !important;
+    width: auto !important;
+  }
+  .nav-drawer .drawer-cta:hover { background: var(--char) !important; }
+
+  /* ══════════════════════════════════════════════════════
+       RESPONSIVE — Breakpoints
+       lg  : 900-1199px  (tablet grande)
+       md  : 600-899px   (tablet chica / phablet)
+       sm  : 480-599px   (celular grande)
+       xs  : 360-479px   (iPhone SE, Galaxy A)
+       xxs : <360px      (muy chicos)
+  ══════════════════════════════════════════════════════ */
+
+  /* ── TABLET GRANDE  900-1199px ── */
+  @media (max-width: 1199px) {
+    nav { padding: 1.2rem 2.5rem; }
+    .hero-left { padding: 7rem 3rem 4rem; }
+    #nosotros { min-height: auto; }
+    .about-content { padding: 4rem 3rem; }
+    #experiencia { padding: 5rem 3rem; gap: 4rem; }
+    #menu { padding: 5rem 3rem; }
+    #horarios { padding: 4rem 3rem; }
+    #contacto { padding: 4rem 3rem; gap: 3rem; }
+    footer { padding: 2rem 3rem; }
+  }
+
+  /* ── TABLET  600-899px ── */
+  @media (max-width: 899px) {
+    /* Navbar */
+    nav {
+      padding: 1.2rem 1.5rem;
+    }
     .nav-links { display: none; }
-    #hero { grid-template-columns: 1fr; }
+    .nav-cta   { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-drawer    { display: flex; }
+
+    /* Hero: una columna, imagen oculta */
+    #hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
     .hero-right { display: none; }
-    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-left {
+      padding: 7rem 2rem 4rem;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-desc { max-width: 100%; }
+
+    /* Nosotros */
     #nosotros { grid-template-columns: 1fr; }
-    .about-img { height: 350px; }
+    .about-img { height: 320px; }
     .about-content { padding: 3rem 2rem; }
+    .stats-row { gap: 2rem; }
+
+    /* Menú */
     #menu { padding: 4rem 2rem; }
-    .menu-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .menu-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
     .menu-grid { grid-template-columns: 1fr 1fr; }
-    #experiencia { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+
+    /* Experiencia */
+    #experiencia {
+      grid-template-columns: 1fr;
+      padding: 4rem 2rem;
+      gap: 2.5rem;
+    }
     .exp-visual { display: none; }
+
+    /* Horarios */
     #horarios { padding: 4rem 2rem; }
+    .hours-grid { grid-template-columns: repeat(3,1fr); }
+
+    /* Contacto */
+    #contacto {
+      grid-template-columns: 1fr;
+      padding: 4rem 2rem;
+      gap: 3rem;
+    }
+
+    /* Footer */
+    footer {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  /* ── CELULAR GRANDE  480-599px ── */
+  @media (max-width: 599px) {
+    .hero-title {
+      font-size: clamp(3.5rem, 14vw, 5rem);
+    }
+    .hero-left {
+      padding: 6.5rem 1.5rem 3rem;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+    .btn-primary { width: 100%; text-align: center; }
+
+    /* Nosotros */
+    .about-img { height: 260px; }
+    .about-content { padding: 2.5rem 1.5rem; }
+    .stats-row {
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .stats-row > div { min-width: 80px; }
+
+    /* Menú: 1 columna */
+    #menu { padding: 3.5rem 1.5rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-card { padding: 2rem 1.5rem; }
+    .menu-card-num { font-size: 3rem; }
+
+    /* Experiencia */
+    #experiencia { padding: 3.5rem 1.5rem; }
+
+    /* Horarios */
+    #horarios { padding: 3.5rem 1.5rem; }
     .hours-grid { grid-template-columns: 1fr; }
-    #contacto { grid-template-columns: 1fr; padding: 4rem 2rem; }
-    .form-row { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    .hours-card { padding: 2rem 1.5rem; text-align: left; }
+
+    /* Contacto */
+    #contacto { padding: 3.5rem 1.5rem; }
+    .form-row  { grid-template-columns: 1fr; }
+    .form-submit { width: 100%; }
+
+    /* Footer */
+    footer { padding: 2rem 1.5rem; }
+    .footer-social { flex-wrap: wrap; justify-content: center; }
+  }
+
+  /* ── CELULAR  360-479px (iPhone SE, Galaxy A) ── */
+  @media (max-width: 479px) {
+    nav { padding: 1rem 1rem; }
+
+    .hero-title { font-size: clamp(3rem, 15vw, 4.2rem); }
+    .hero-left  { padding: 5.5rem 1rem 2.5rem; }
+    .hero-desc  { font-size: 1.1rem; }
+
+    .about-img { height: 230px; }
+    .about-content { padding: 2rem 1rem; }
+    .section-title { font-size: clamp(1.8rem, 6vw, 2.4rem); }
+    .stats-row { gap: 1rem; padding-top: 1.5rem; }
+    .stat-num  { font-size: 2.2rem; }
+
+    #menu { padding: 3rem 1rem; }
+    .menu-tabs { flex-wrap: wrap; }
+    .tab-btn   { flex: 1; text-align: center; }
+    .menu-card { padding: 1.6rem 1.2rem; }
+
+    #experiencia { padding: 3rem 1rem; }
+    .exp-list li { gap: 0.8rem; padding: 1.2rem 0; }
+
+    #horarios { padding: 3rem 1rem; }
+    .hours-time { font-size: 1.3rem; }
+
+    #contacto { padding: 3rem 1rem; }
+
+    footer { padding: 1.8rem 1rem; }
+    .footer-copy { font-size: 0.65rem; }
+  }
+
+  /* ── MUY CHICOS  <360px (Galaxy A12, Moto E) ── */
+  @media (max-width: 359px) {
+    .hero-title { font-size: 2.7rem; letter-spacing: 0; }
+    .hero-left  { padding: 5rem 0.9rem 2rem; }
+    .btn-primary, .btn-ghost { font-size: 0.72rem; }
+
+    .menu-card-name { font-size: 1.2rem; }
+    .menu-card-price { font-size: 1.3rem; }
+
+    .nav-drawer a { font-size: 2.2rem; }
+
+    #contacto { padding: 2.5rem 0.9rem; }
+    footer { padding: 1.5rem 0.9rem; }
   }
